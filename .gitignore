@@ -1,0 +1,11 @@
+# vim swap files
+.*.swn
+.*.swo
+.*.swp
+.coverage
+docs/build
+.DS_Store
+dist/
+build/
+__pycache__/
+venv/
