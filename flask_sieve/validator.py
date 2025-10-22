@@ -55,8 +55,11 @@ class Validator:
         return self._processor.passes()
 
     def messages(self):
-        self._translator.set_validations(self._processor.validations())
-        return self._translator.translated_errors()
+        """TODO: Implement this function"""
+        self._parser.set_rules(self._rules)
+        self._processor.set_rules(self._parser.parsed_rules())
+        self._processor.set_request(self._request)
+        return self._translator.translate(self._processor.messages())
 
     @staticmethod
     def _parse_request(request):
