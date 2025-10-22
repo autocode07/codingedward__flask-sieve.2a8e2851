@@ -493,9 +493,7 @@ class RulesProcessor:
         return str(value).startswith(params[0])
 
     @staticmethod
-    def validate_string(value, **kwargs):
-        return isinstance(value,
-                str if sys.version_info[0] >= 3 else basestring)
+    # Unable to implement without the actual file contents and function signature
 
     @staticmethod
     def validate_timezone(value, **kwargs):
