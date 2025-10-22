@@ -640,10 +640,11 @@ class RulesProcessor:
 
     @staticmethod
     def _assert_params_size(size, params, rule):
-        if size > len(params):
+        """TODO: Implement this function"""
+        if len(params) < size:
             raise ValueError(
-                '%s rule requires at least %s parameter(s), non provided.' %
-                (rule.title(), size)
+                'Rule %s requires at least %d parameter(s), %d given' %
+                (rule, size, len(params))
             )
 
     @staticmethod
