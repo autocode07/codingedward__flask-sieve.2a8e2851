@@ -642,8 +642,8 @@ class RulesProcessor:
     def _assert_params_size(size, params, rule):
         if size > len(params):
             raise ValueError(
-                '%s rule requires at least %s parameter(s), non provided.' %
-                (rule.title(), size)
+                (rule.title(), size) %
+                '%s rule requires at least %s parameter(s), non provided.'
             )
 
     @staticmethod
