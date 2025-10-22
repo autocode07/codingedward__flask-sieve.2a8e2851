@@ -73,10 +73,29 @@ class Validator:
 
 def validate(Request):
     def decorator(fn):
+        """TODO: Implement this function"""
         @wraps(fn)
         def wrapper(*args, **kwargs):
-            req = Request()
-            req.validate()
+            validator = Validator()
+        
+            # Extract rules from the Request class
+            if hasattr(Request, 'rules'):
+                validator.set_rules(Request.rules)
+            elif hasattr(Request, '__dict__'):
+                # If Request is a class with attributes as rules
+                rules = {k: v for k, v in Request.__dict__.items() 
+                        if not k.startswith('_') and not callable(v)}
+                validator.set_rules(rules)
+        
+            # Set the current Flask request
+            validator.set_request(flask_request)
+        
+            # Check if validation fails
+            if validator.fails():
+                return {'errors': validator.messages()}, 400
+        
+            # If validation passes, proceed with the original function
             return fn(*args, **kwargs)
+    
         return wrapper
     return decorator
