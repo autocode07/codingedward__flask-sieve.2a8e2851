@@ -65,11 +65,6 @@ class RulesProcessor:
                     'attribute_type': attr_type,
                     'params': rule['params'],
                 })
-                if not is_valid:
-                    passes = False
-                    if should_bail:
-                        self._attributes_validations[attribute] = validations
-                        return False
             self._attributes_validations[attribute] = validations
         return passes
 
