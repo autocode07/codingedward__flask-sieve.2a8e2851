@@ -276,11 +276,6 @@ class RulesProcessor:
     def validate_in_array(self, value, params, **kwargs):
         self._assert_params_size(size=1, params=params, rule='in_array')
         other_value = self._attribute_value(params[0])
-        try:
-            lst = ast.literal_eval(str(other_value))
-            return value in lst
-        except (ValueError, SyntaxError):
-            return False
 
     @staticmethod
     def validate_integer(value, **kwargs):
