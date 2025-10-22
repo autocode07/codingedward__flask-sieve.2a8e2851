@@ -49,8 +49,6 @@ class RulesProcessor:
                     rules=rules,
                 )
                 if value is None and is_nullable:
-                    is_valid = True
-                else:
                     is_valid = handler(
                         value=value,
                         attribute=attribute,
@@ -58,6 +56,8 @@ class RulesProcessor:
                         nullable=is_nullable,
                         rules=rules
                     )
+                else:
+                    is_valid = True
                 validations.append({
                     'attribute': attribute,
                     'rule': rule['name'],
