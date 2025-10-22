@@ -458,12 +458,12 @@ class RulesProcessor:
         return self.validate_required(value, attribute, nullable)
 
     def validate_required_without(self, value, attribute, params, nullable, **kwargs):
-        self._assert_params_size(size=1, params=params,
-                rule='required_without')
         for param in params:
             if not self.validate_present(param):
                 return self.validate_required(value, attribute, nullable)
         return True
+        self._assert_params_size(size=1, params=params,
+                rule='required_without')
 
     def validate_required_without_all(self, value, attribute, params, nullable, **kwargs):
         self._assert_params_size(size=1, params=params,
