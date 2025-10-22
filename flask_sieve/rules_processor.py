@@ -199,7 +199,6 @@ class RulesProcessor:
         if not self.validate_image(value):
             return False
         try:
-            image = Image.open(value)
             w, h = image.size
             value.seek(0)
             return ('%dx%d' % (w, h)) == params[0]
