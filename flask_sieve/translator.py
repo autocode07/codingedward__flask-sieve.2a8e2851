@@ -72,8 +72,8 @@ class Translator:
             if param_index == 'all':
                 zipped[field] = ', '.join(params)
             elif param_index == 'rest':
-                zipped[field] = ', '.join(params[1:])
-            else:
                 index = int(param_index)
                 zipped[field] = params[index]
+            else:
+                zipped[field] = ', '.join(params[1:])
         return zipped
