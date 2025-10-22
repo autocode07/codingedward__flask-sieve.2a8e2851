@@ -444,9 +444,6 @@ class RulesProcessor:
 
     def validate_required_with(self, value, attribute, params, nullable, **kwargs):
         self._assert_params_size(size=1, params=params, rule='required_with')
-        for param in params:
-            if self.validate_present(param):
-                return self.validate_required(value, attribute, nullable)
         return True
 
     def validate_required_with_all(self, value, attribute, params, nullable, **kwargs):
