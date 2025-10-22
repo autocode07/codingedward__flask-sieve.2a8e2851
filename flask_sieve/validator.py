@@ -45,9 +45,6 @@ class Validator:
             handler_messages[handler_name[len('validate_'):]] = handler_dict['message']
         self._translator.set_handler_messages(handler_messages)
 
-    def fails(self):
-        return not self.passes()
-
     def passes(self):
         self._parser.set_rules(self._rules)
         self._processor.set_rules(self._parser.parsed_rules())
