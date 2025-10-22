@@ -99,7 +99,20 @@ class RulesProcessor:
         return value in [ 1, '1', 'true', 'yes', 'on', True]
 
     def validate_active_url(self, value, **kwargs):
-        return self._can_call_with_method(requests.options, value)
+        """TODO: Implement this function"""
+        # First check if it's a valid URL format
+        if not self.validate_url(value):
+            return False
+    
+        try:
+            # Make a HEAD request to check if URL is active
+            # HEAD is preferred over GET as it's lighter (no body)
+            response = requests.head(str(value), timeout=5, allow_redirects=True)
+            # Consider 2xx and 3xx status codes as active
+            return 200 <= response.status_code < 400
+        except (requests.RequestException, requests.Timeout, requests.ConnectionError):
+            # If any network error occurs, URL is not active
+            return False
 
     def validate_after(self, value, params, **kwargs):
         self._assert_params_size(size=1, params=params, rule='after')
